@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /admin
+Disallow: /api/
+Disallow: /cancel
+Sitemap: https://www.the-apricot.com/sitemap.xml

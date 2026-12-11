@@ -1,0 +1,11 @@
+services:
+  apricot:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:3000:3000"   # put Caddy/Nginx with HTTPS in front
+    volumes:
+      - apricot-data:/data
+volumes:
+  apricot-data:

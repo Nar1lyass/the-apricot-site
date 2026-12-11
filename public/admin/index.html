@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Apricot — админка</title>
+<link rel="icon" href="/img/site/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/admin/admin.css">
+<script type="module" src="/admin/admin.js"></script>
+</head>
+<body class="admin">
+<section class="login" id="login" hidden>
+  <form id="loginForm" class="card">
+    <img src="/img/site/logo.svg" alt="The Apricot" width="160" height="48">
+    <h1>Вход для персонала</h1>
+    <label for="pw">Пароль</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <button class="btn" type="submit">Войти</button>
+    <p class="err" id="loginErr" role="alert"></p>
+  </form>
+</section>
+
+<div class="app" id="app" hidden>
+  <header class="abar">
+    <img src="/img/site/logo.svg" alt="The Apricot" width="120" height="36">
+    <nav class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="res" id="tab-res">Брони</button>
+      <button role="tab" aria-selected="false" data-tab="menu" id="tab-menu">Меню</button>
+      <button role="tab" aria-selected="false" data-tab="lunch" id="tab-lunch">Бизнес-ланч</button>
+    </nav>
+    <a class="ghostlink" href="/" target="_blank" rel="noopener">Сайт ↗</a>
+    <button class="ghostlink" id="logout" type="button">Выйти</button>
+  </header>
+
+  <main>
+    <section id="p-res" role="tabpanel" aria-labelledby="tab-res">
+      <div class="tools">
+        <div class="seg" id="range">
+          <button data-r="today" aria-pressed="true">Сегодня</button>
+          <button data-r="tomorrow" aria-pressed="false">Завтра</button>
+          <button data-r="week" aria-pressed="false">7 дней</button>
+          <button data-r="month" aria-pressed="false">30 дней</button>
+        </div>
+        <label class="inline">с <input type="date" id="from"></label>
+        <label class="inline">по <input type="date" id="to"></label>
+        <select id="status" aria-label="Статус">
+          <option value="">Все статусы</option><option value="pending">Новые</option><option value="confirmed">Подтверждены</option>
+          <option value="seated">Пришли</option><option value="no_show">Не пришли</option><option value="cancelled">Отменены</option>
+        </select>
+        <button class="btn small" id="reload" type="button">Обновить</button>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div id="resList" class="rlist"></div>
+    </section>
+
+    <section id="p-menu" role="tabpanel" aria-labelledby="tab-menu" hidden>
+      <div class="tools">
+        <input type="search" id="mq" placeholder="Поиск блюда" aria-label="Поиск блюда">
+        <label class="inline"><input type="checkbox" id="onlyHidden"> только скрытые</label>
+        <span class="hint">Цена и наличие сохраняются сразу на сайте. Нажмите на фото, чтобы заменить его.</span>
+      </div>
+      <input type="file" id="photoFile" accept="image/jpeg,image/png,image/webp,image/heic" hidden>
+      <div id="menuList"></div>
+    </section>
+
+    <section id="p-lunch" role="tabpanel" aria-labelledby="tab-lunch" hidden>
+      <div class="tools">
+        <div class="seg"><button type="button" id="wkPrev" aria-label="Прошлая неделя">‹</button><button type="button" id="wkNow" aria-pressed="false">Эта неделя</button><button type="button" id="wkNext" aria-label="Следующая неделя">›</button></div>
+        <b class="wkname" id="wkName"></b>
+        <button class="btn small ghost" type="button" id="wkCopy">Скопировать прошлую неделю</button>
+        <span class="hint">Пн–Пт. Название на чешском обязательно, EN/RU — если пусто, гость увидит чешское. Цена 0 = не показывать.</span>
+      </div>
+      <div id="lunchDays" class="ldays"></div>
+    </section>
+  </main>
+</div>
+<div class="toastbox" id="toasts" aria-live="polite"></div>
+</body>
+</html>

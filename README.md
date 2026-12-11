@@ -1,101 +1,106 @@
-# The Apricot — сайт ресторана
+# The Apricot — restaurant website redesign
 
-Сайт кавказского ресторана The Apricot (Прага) со скролл-сценами в 3D, собственным меню на сайте, онлайн-бронированием и админкой для персонала.
+[![tests](https://github.com/Nar1lyass/the-apricot-site/actions/workflows/test.yml/badge.svg)](https://github.com/Nar1lyass/the-apricot-site/actions/workflows/test.yml)
 
-- **Главная** (`/`): шесть сцен при скролле (абрикос с орбитой, коллаж «О нас», раскрывающийся абрикос → хачапури, 3D-кольцо фирменных блюд, терракотовая галерея, бизнес-ланч), затем блок бронирования и контакты.
-- **Меню** (`/menu`): вкладки «Кухня» (80 блюд в 15 категориях с фото, ценами, весом, аллергенами и фильтрами) и «Напитки и вина» (70 позиций в 7 категориях: безалкогольные, кофе и чай, пиво, чача и бренди, крепкие напитки, грузинские и другие вина; цены за бокал/порцию и за бутылку). Поиск по всему меню. Google Drive больше не нужен.
-- **Языки:** чешский (по умолчанию), английский, русский. Язык браузера определяется автоматически, выбор запоминается.
-- **Бронирование:** гость видит только свободное время (15-минутные слоты, учёт мест и длительности визита), получает код брони; ресторану приходит уведомление в Telegram.
-- **Письма гостю** (если указан e-mail): «бронь получена», «подтверждена» / «отменена» (когда персонал меняет статус), напоминание накануне в 10:00 и ссылка, по которой гость сам отменяет бронь на странице `/cancel`. Письма на языке, на котором гость бронировал.
-- **Бизнес-ланч:** меню на каждый день Пн–Пт заполняется в админке. На главной показывается «Сегодня на обед», в меню — вся неделя (в выходные — следующая).
-- **Админка** (`/admin`): брони по дням, подтверждение / «пришли» / «не пришли» / отмена; цены, наличие и **фото блюд** (нажать на фото → выбрать файл с телефона или компьютера, фото само уменьшается); вкладка «Бизнес-ланч» с навигацией по неделям и кнопкой «Скопировать прошлую неделю».
+A full-stack website for **The Apricot**, a Caucasian restaurant in Prague: a scroll-driven 3D homepage, a native menu with 150 items, online table booking, guest emails and an admin panel for the staff. The site is in three languages: Czech, English and Russian.
 
-Без внешних зависимостей: нужен только Node.js 22.13+ (встроенная SQLite).
+**[▶ Live demo](https://nar1lyass.github.io/the-apricot-site/)** · [Menu page](https://nar1lyass.github.io/the-apricot-site/menu.html)
 
-## Быстрый запуск
+> Concept redesign and portfolio project. It is not the restaurant's official website and is not affiliated with it. The live demo is the static frontend, so booking runs in demo mode there. The backend and admin panel run with `npm start` (see below).
+
+![Homepage hero: live mangal fire video behind the headline](docs/screenshots/home-hero.jpg)
+
+## Highlights
+
+- **Scroll-scene homepage.** A sticky stage of six scenes, each animated from scroll progress through CSS custom properties:
+  - mangal fire;
+  - paper collage;
+  - an apricot that opens into khachapuri;
+  - a 3D ring of signature dishes;
+  - a terracotta gallery;
+  - business lunch.
+  
+  The animation loop is time-based, sleeps when idle and only writes values that changed. Each scene was profiled and tuned for smooth scrolling.
+- **Native menu instead of a Google Drive PDF.** It has 80 dishes in 15 categories and 70 drinks in 7, with photos, prices, weights, allergens, filters and search.
+- **Online booking.** Guests see only free 15-minute slots, based on seats and visit length. Each booking gets a code, and the staff get a Telegram or webhook notification.
+- **Guest emails.** The SMTP client is written from scratch with no libraries. It sends four kinds of email in the guest's language:
+  - received;
+  - confirmed or cancelled;
+  - a reminder the day before;
+  - a one-click self-cancel link.
+- **Admin panel.**
+  - Bookings by day, with confirm / arrived / no-show / cancel.
+  - Prices, availability and dish photo upload (resized in the browser, validated on the server).
+  - A weekly business-lunch editor with "copy last week".
+- **Three languages (CS / EN / RU).** Detected from the browser and remembered, covering the site, the emails and the menu.
+- **Readability rule.** Text never sits on a busy background: every text block has its own scrim or card.
+
+## Screenshots
+
+| | |
+|---|---|
+| ![About collage](docs/screenshots/home-about.jpg) | ![It begins with fire](docs/screenshots/home-fire.jpg) |
+| ![Signature dishes ring](docs/screenshots/home-signature.jpg) | ![Gallery](docs/screenshots/home-gallery.jpg) |
+| ![Business lunch with today's menu](docs/screenshots/home-lunch.jpg) | ![Booking form with free time slots](docs/screenshots/home-booking.jpg) |
+| ![Menu page](docs/screenshots/menu.jpg) | ![Admin: weekly business lunch](docs/screenshots/admin-lunch.jpg) |
+
+**Admin panel:** bookings and menu management
+
+![Admin: bookings](docs/screenshots/admin-bookings.jpg)
+![Admin: menu and photos](docs/screenshots/admin-menu.jpg)
+
+**Mobile**
+
+<img src="docs/screenshots/mobile-home.jpg" width="260" alt="Mobile homepage"> <img src="docs/screenshots/mobile-menu.jpg" width="260" alt="Mobile menu">
+
+## Tech
+
+- **Backend:** Node.js 22 with no npm dependencies.
+  - `node:http` server and a small router.
+  - Built-in `node:sqlite` database.
+  - SMTP client (implicit TLS and STARTTLS).
+  - Telegram and webhook notifications.
+  - Scheduled reminder emails.
+- **Frontend:** vanilla HTML, CSS and ES modules, with no framework and no build step.
+  - 3D comes from CSS transforms driven by scroll.
+  - Video uses WebM/MP4 with byte-range streaming.
+- **Security:**
+  - scrypt password hashing;
+  - HttpOnly session cookies, a CSRF token and an Origin check;
+  - strict Content Security Policy;
+  - rate limits;
+  - upload checks by magic bytes;
+  - constant-time token comparison;
+  - a honeypot against spam bots.
+- **Tests:** 22 API and security tests with the built-in `node --test` runner.
+- **Deploy:** Dockerfile and `docker-compose.yml`, plus an HTTPS reverse proxy (Caddy example).
+
+## Run locally
+
+Requires Node.js 22.13+.
 
 ```bash
-npm start
+npm start      # http://localhost:3000, admin at /admin
 ```
-
-Откройте http://localhost:3000. При первом запуске без `ADMIN_PASSWORD` сервер один раз печатает в консоль сгенерированный пароль админки.
 
 ```bash
-npm test          # 21 автотест API и безопасности
-npm run dev       # перезапуск при изменениях
-npm run reset-password -- "новый пароль"
+npm test       # 22 tests
 ```
 
-## Продакшен
+On first start without `ADMIN_PASSWORD`, the server prints a generated admin password once. Configuration (admin password, Telegram, SMTP) lives in `.env`; see `.env.example`.
 
-1. Скопируйте `.env.example` в `.env`, задайте `ADMIN_PASSWORD` (12+ символов) и, по желанию, Telegram и SMTP для писем гостям.
-2. Запустите в Docker:
-   ```bash
-   docker compose up -d --build
-   ```
-   База и загруженные в админке фото хранятся в томе `apricot-data` (`/data/apricot.db`, `/data/uploads/`). Делайте их резервную копию.
-3. Поставьте перед сайтом HTTPS-прокси. Пример для Caddy (`/etc/caddy/Caddyfile`):
-   ```
-   www.the-apricot.com, the-apricot.com {
-     reverse_proxy 127.0.0.1:3000
-   }
-   ```
-4. Перенаправьте DNS домена на сервер (сейчас домен обслуживает Choice — переключение согласуйте с ними).
-
-### Уведомления о бронях в Telegram
-1. Создайте бота у @BotFather и скопируйте токен в `TELEGRAM_BOT_TOKEN`.
-2. Добавьте бота в чат персонала и напишите в чат любое сообщение.
-3. Узнайте id чата (например, через @userinfobot или `https://api.telegram.org/bot<TOKEN>/getUpdates`) и впишите в `TELEGRAM_CHAT_ID`.
-
-`WEBHOOK_URL` — альтернатива: каждая бронь уходит JSON-запросом (Make, Zapier, n8n, Google Sheets).
-Если гость отменил бронь по ссылке из письма, в Telegram приходит сообщение «❌ Cancelled by guest».
-
-### Письма гостям (SMTP)
-Подойдёт любой почтовый ящик с SMTP. Для Gmail ресторана:
-1. Включите в Google-аккаунте двухэтапную проверку и создайте «Пароль приложения».
-2. В `.env`: `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=465`, `SMTP_USER=адрес`, `SMTP_PASS=пароль приложения`, `MAIL_FROM="The Apricot <адрес>"`.
-3. Перезапустите сервер. Без `SMTP_HOST` сайт работает как раньше, просто без писем (в логе: `[mail] SMTP not configured`).
-
-Для хорошей доставляемости на своём домене настройте SPF/DKIM у почтового провайдера (например, Seznam, Google Workspace, Brevo).
-
-## Структура
+## Project structure
 
 ```
-server/            Node.js сервер без зависимостей
-  index.js         запуск, пароль админа
-  app.js           маршруты API и раздача статики
-  db.js            SQLite: меню, брони, сессии
-  lib/booking.js   слоты, вместимость, проверка брони (часовой пояс Праги)
-  lib/security.js  scrypt, сессии, CSRF, лимиты запросов, заголовки CSP
-  lib/notify.js    Telegram / webhook
-  lib/mail.js      SMTP-клиент и письма гостям (CZ/EN/RU)
-  lib/reminders.js напоминания накануне (проверка каждые 10 минут)
-  lib/lunch.js     бизнес-ланч по неделям
-public/            фронтенд (HTML/CSS/JS без сборки)
-  index.html, menu.html, cancel.html, admin/
-  js/i18n.js       все тексты CZ/EN/RU
-  img/menu/        фото блюд, img/site/ — фото зала и блюд, логотип
-data/menu.seed.json  исходное меню (загружается в базу при первом старте)
-test/api.test.js
+server/        HTTP server, API routes, SQLite, mail, reminders, security
+public/        site pages, CSS, JS modules, images, admin panel
+data/          menu seed (dishes + drinks, CS/EN/RU)
+test/          API and security tests
+docs/          screenshots, deployment guide (RU)
 ```
 
-### Как поменять меню
-- Цены, наличие и фото — в админке, вкладка «Меню» (у напитков отдельная цена для каждого объёма). Загруженное фото можно вернуть к исходному кнопкой «↺ исходное».
-- Новые блюда и описания: правьте `data/menu.seed.json` (фото в `public/img/menu/`), затем перезагрузите меню в базу:
-  ```bash
-  node --disable-warning=ExperimentalWarning -e "import('./server/db.js').then(m=>{m.seedMenu(m.openDb(),undefined,{force:true});console.log('ok')})"
-  ```
-  (это перезапишет цены, изменённые в админке). Если нужно только добавить новые позиции, достаточно перезапустить сервер: при старте он сам добавляет в базу блюда, которых там ещё нет, и не трогает существующие.
+The deployment and operations guide for the restaurant staff is in Russian: [docs/DEPLOY.ru.md](docs/DEPLOY.ru.md).
 
-## Безопасность
-- Пароль админки хранится как хеш scrypt; сессия — HttpOnly + SameSite=Strict cookie, изменения требуют CSRF-токен и тот же Origin.
-- Лимиты: 8 попыток входа за 15 минут, 5 броней за 10 минут с одного IP; скрытое поле против ботов.
-- Ссылка отмены содержит случайный секрет (144 бита); страница отмены не показывает телефон и e-mail.
-- Загрузка фото: только для админа, до 6 МБ, тип проверяется по содержимому файла (JPEG/PNG/WebP), имя файла генерирует сервер.
-- Строгий Content-Security-Policy, запрет встраивания во фреймы, защита от выхода за пределы `public/`.
-- Брони хранят только то, что нужно для визита (имя, телефон, e-mail по желанию).
+---
 
-## Что осталось от старого сайта
-- Доставка по-прежнему идёт через Choice: https://the-apricot.choiceqr.com/delivery
-- Напитки перенесены со страниц 24–29 английского PDF-меню. Летние напитки (холодный чай, espresso tonic, bubble espresso) и глинтвейн помечены как сезонные; ненужные можно скрыть в админке.
-- Фото блюд взяты из онлайн-меню Choice в доступном там размере 320×240. Для максимального качества замените их оригиналами прямо в админке (нажать на фото).
+Menu texts and photos belong to The Apricot restaurant and are used here for demonstration only.

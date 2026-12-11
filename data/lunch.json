@@ -1,0 +1,7 @@
+{"monday":"2026-12-07","days":[
+{"date":"2026-12-07","items":[{"kind":"soup","name":{"cs":"Charčo","en":"Kharcho","ru":"Харчо"},"price":0},{"kind":"main","name":{"cs":"Čkmeruli kuřecí","en":"Chicken shkmeruli","ru":"Шкмерули"},"price":219}]},
+{"date":"2026-12-08","items":[{"kind":"soup","name":{"cs":"Boršč","en":"Borscht","ru":"Борщ"},"price":0},{"kind":"main","name":{"cs":"Šašlik z vepřového","en":"Pork shashlik","ru":"Шашлык из свинины"},"price":229}]},
+{"date":"2026-12-09","items":[{"kind":"soup","name":{"cs":"Čichirtma","en":"Chikhirtma","ru":"Чихиртма"},"price":0},{"kind":"main","name":{"cs":"Chinkali (5 ks)","en":"Khinkali (5 pcs)","ru":"Хинкали (5 шт.)"},"price":199}]},
+{"date":"2026-12-10","items":[{"kind":"soup","name":{"cs":"Čichirtma","en":"Chikhirtma","ru":"Чихиртма"},"price":0},{"kind":"main","name":{"cs":"Odžachuri kuřecí","en":"Chicken ojakhuri","ru":"Оджахури с курицей"},"price":209},{"kind":"dessert","name":{"cs":"Pachlava","en":"Pakhlava","ru":"Пахлава"},"price":59}]},
+{"date":"2026-12-11","items":[{"kind":"soup","name":{"cs":"Charčo","en":"Kharcho","ru":"Харчо"},"price":0},{"kind":"main","name":{"cs":"Adžarské chačapuri","en":"Adjarian khachapuri","ru":"Хачапури по-аджарски"},"price":239}]}
+]}

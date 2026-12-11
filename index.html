@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>The Apricot — kavkazská restaurace v Praze · concept</title>
+<meta name="i18n-title" content="meta.title">
+<meta name="description" content="The Apricot — gruzínská a kavkazská restaurace v Praze 1 u Masarykova nádraží. Chačapuri, chinkali, šašlik z mangalu, polední menu Po–Pá 11–15. Online rezervace.">
+<meta name="theme-color" content="#170D09">
+<link rel="icon" href="img/site/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Manrope:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/site/khachapuri.webp">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/home.css">
+<script type="module" src="js/home.js"></script>
+</head>
+<body class="home">
+<a class="skip" href="#book" data-i18n="skip">Přeskočit na obsah</a>
+<header class="top" id="top">
+  <a class="brand" href="./" aria-label="The Apricot"><img class="lt" src="img/site/logo.svg" alt="The Apricot" width="113" height="34"><img class="dk" src="img/site/logo-terra.svg" alt="" width="113" height="34"></a>
+  <nav class="nav" aria-label="Main">
+    <a href="menu.html" data-i18n="nav.menu">Menu</a>
+    <a class="hide-m" href="#about" data-go="1" data-i18n="nav.about">O nás</a>
+    <a class="hide-m" href="#gallery" data-go="4" data-i18n="nav.gallery">Galerie</a>
+    <a class="hide-m" href="https://the-apricot.choiceqr.com/delivery" rel="noopener" data-i18n="nav.delivery">Rozvoz</a>
+    <div class="lang"><button type="button" aria-haspopup="true" aria-expanded="false" data-i18n-attr="aria-label:nav.lang"><span data-lang-current>CS</span><svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button><ul hidden></ul></div>
+    <a class="book" href="#book" data-go="6" data-i18n="nav.book">Rezervace</a>
+  </nav>
+</header>
+<nav class="rail" id="rail" aria-label="Scenes"></nav>
+<div class="hint" id="hint" aria-hidden="true"><span data-i18n="scroll">Scrollujte</span><i></i></div>
+
+<main>
+<div id="track">
+<div class="stage" id="stage">
+
+<section class="scene s0 grain" aria-labelledby="h-hero">
+  <div class="firebg" aria-hidden="true">
+    <video id="heroVideo" muted loop playsinline autoplay preload="auto" poster="img/site/grill-poster.webp" width="480" height="270">
+      <source src="img/site/grill.webm" type="video/webm"><source src="img/site/grill.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="copy">
+    <p class="eyebrow" data-i18n="hero.eyebrow">Kavkazská restaurace · Praha 1</p>
+    <h1 id="h-hero" data-i18n-html="hero.title">Chutě Kavkazu v <em>srdci</em> Prahy</h1>
+    <p class="lead" data-i18n="hero.lead">Voňavé chačapuri, šťavnaté chinkali a staleté recepty z Kavkazu — pár kroků od Masarykova nádraží.</p>
+    <div class="row"><a class="btn" href="#book" data-go="6" data-i18n="nav.book">Rezervace</a><a class="btn ghost" href="menu.html" data-i18n="hero.menu">Prohlédnout menu</a></div>
+    <div class="facts"><span><b data-i18n="fact.daily">Denně</b> 11:00–23:00</span><span><b data-i18n="fact.lunch">Obědy Po–Pá</b> 11:00–15:00</span><span><b>Havlíčkova 4</b>, Praha 1</span></div>
+  </div>
+</section>
+
+<section class="scene s1 light" id="about" aria-labelledby="h-about">
+  <div class="collage" id="col1"></div>
+  <div class="copy note">
+    <p class="eyebrow" data-i18n="about.eyebrow">O nás</p>
+    <h2 id="h-about" data-i18n-html="about.title">Vybrané suroviny, <em>nezapomenutelná</em> jídla</h2>
+    <p class="lead" data-i18n="about.lead">Od chačapuri po chinkali — každé jídlo nese staleté tradice kavkazské kuchyně.</p>
+  </div>
+</section>
+
+<section class="scene s2 grain" aria-labelledby="h-split">
+  <div class="plate"><img src="img/site/khachapuri.webp" data-i18n-attr="alt:split.alt" alt="Adžarské chačapuri se žloutkem a máslem" width="900" height="900"></div>
+  <div class="half l" aria-hidden="true"><div class="apri"></div></div>
+  <div class="half r" aria-hidden="true"><div class="apri"></div></div>
+  <div class="geo panel"><span lang="ka">აჭარული ხაჭაპური</span><small data-i18n="split.geo">Lodička z těsta, roztavený sýr, žloutek a kousek másla.</small></div>
+  <div class="copy panel">
+    <h2 id="h-split" data-i18n-html="split.title">Začíná to ohněm, těstem a <em>časem</em></h2>
+    <a class="link-arrow" href="menu.html#speciality-z-pece" data-i18n="split.cta">Chačapuri z pece</a>
+  </div>
+</section>
+
+<section class="scene s3 grain" aria-labelledby="h-dishes">
+  <div class="copy head">
+    <div><p class="eyebrow" data-i18n="dishes.eyebrow">Naše speciality</p><h2 id="h-dishes" data-i18n-html="dishes.title">Chutě <em>Gruzie</em></h2></div>
+    <a class="btn ghost" href="menu.html" data-i18n="dishes.all">Celé menu</a>
+  </div>
+  <div class="ringwrap" id="ring"></div>
+</section>
+
+<section class="scene s4 grain" id="gallery" aria-labelledby="h-gallery">
+  <div class="collage" id="col2"></div>
+  <div class="copy note center">
+    <p class="eyebrow" data-i18n="gallery.eyebrow">Galerie</p>
+    <h2 id="h-gallery" data-i18n-html="gallery.title">Stůl plný <em>Kavkazu</em></h2>
+  </div>
+</section>
+
+<section class="scene s5 light" aria-labelledby="h-lunch">
+  <div class="apri" aria-hidden="true"></div>
+  <div class="card2"><img src="img/site/chikhirtma.webp" data-i18n-attr="alt:lunch.alt" alt="Čichirtma – gruzínská kuřecí polévka s bylinkami" loading="lazy" width="900" height="1125"></div>
+  <a class="card3" href="menu.html#odzachuri-kureci"><img src="img/site/odzhakhuri.webp" data-i18n-attr="alt:lunch.odzAlt" alt="Odžachuri kuřecí: kuře s opečenými bramborami" loading="lazy" width="640" height="480"><span><b data-i18n="lunch.odz">Odžachuri kuřecí</b> <i>375 Kč</i></span></a>
+  <div class="copy">
+    <p class="eyebrow" id="h-lunch" data-i18n="lunch.eyebrow">Polední menu</p>
+    <span class="big">11–15</span>
+    <p class="lead" data-i18n="lunch.lead">Pondělí až pátek. Rychlý kavkazský oběd u nádraží — nebo rozvoz přímo do kanceláře.</p>
+    <div class="today" id="lunchToday" hidden><p class="th"><b><span id="lunchTodayLabel"></span><span class="hrs"> · 11–15</span></b><a href="menu.html#lunch" data-i18n="lunch.week">Celé týdenní menu</a></p><ul id="lunchTodayList"></ul></div>
+    <div class="row"><a class="btn" href="#book" data-go="6" data-i18n="lunch.book">Rezervovat oběd</a><a class="btn ghost" href="https://the-apricot.choiceqr.com/delivery" rel="noopener" data-i18n="lunch.delivery">Objednat rozvoz</a></div>
+  </div>
+</section>
+
+</div>
+</div>
+
+<section class="book" id="book" aria-labelledby="h-book">
+  <div class="fold" id="fold">
+    <div class="apri" aria-hidden="true"></div>
+    <div class="info">
+      <p class="eyebrow" data-i18n="book.eyebrow">Kontakty a rezervace</p>
+      <h2 id="h-book" data-i18n-html="book.title">Rezervujte si stůl v <em>The Apricot</em></h2>
+      <div class="contacts">
+        <a class="tel" href="tel:+420777757884">+420 777 757 884</a>
+        <a href="https://maps.app.goo.gl/o8y3bXh4mzp8jcmg6" rel="noopener">Havlíčkova 1025/4, 110 00 Nové Město</a>
+        <a href="mailto:the.apricot.praha@gmail.com">the.apricot.praha@gmail.com</a>
+        <span data-i18n="book.hours">Denně 11:00–23:00</span>
+      </div>
+      <p class="small" id="bigGroups"></p>
+    </div>
+    <form id="bk" novalidate>
+      <div class="field"><label for="f-date" data-i18n="f.date">Datum</label><input type="date" id="f-date" name="date" required></div>
+      <div class="field"><label for="f-guests" data-i18n="f.guests">Počet hostů</label><select id="f-guests" name="guests"></select></div>
+      <fieldset class="field wide slots-box">
+        <legend data-i18n="f.time">Čas</legend>
+        <div class="slots" id="slots" role="radiogroup" aria-describedby="slots-msg"></div>
+        <p class="msg" id="slots-msg" aria-live="polite"></p>
+      </fieldset>
+      <div class="field"><label for="f-name" data-i18n="f.name">Jméno</label><input id="f-name" name="name" autocomplete="name" required maxlength="80" data-i18n-attr="placeholder:f.namePh"><p class="err" id="e-name"></p></div>
+      <div class="field"><label for="f-phone" data-i18n="f.phone">Telefon</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required maxlength="25" placeholder="+420"><p class="err" id="e-phone"></p></div>
+      <div class="field wide"><label for="f-email" data-i18n="f.email">E-mail (nepovinné)</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="120"><p class="fhint" data-i18n="f.emailHint">Pošleme potvrzení, připomínku a odkaz pro zrušení.</p><p class="err" id="e-email"></p></div>
+      <div class="field wide"><label for="f-note" data-i18n="f.note">Poznámka (nepovinné)</label><textarea id="f-note" name="note" rows="2" maxlength="500" data-i18n-attr="placeholder:f.notePh"></textarea></div>
+      <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn wide" type="submit" id="f-submit" data-i18n="f.submit">Odeslat rezervaci</button>
+      <p class="consent wide" data-i18n="f.consent">Odesláním souhlasíte se zpracováním údajů pouze pro účely rezervace.</p>
+      <div class="result wide" id="result" role="status" tabindex="-1"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="cols">
+    <div><a class="logo" href="./"><img src="img/site/logo.svg" alt="The Apricot" width="146" height="44"></a>
+      <div class="social">
+        <a href="https://www.instagram.com/the.apricot.praha/" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM12 2c-2.7 0-3 0-4.1.1C4.2 2.3 2.3 4.2 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.2 3.7 2.1 5.6 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.7-.2 5.6-2.1 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.2-3.7-2.1-5.6-5.8-5.8C15 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 2.7.1 4 1.4 4.1 4.1.1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.7-1.4 4-4.1 4.1-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.7-.1-4-1.4-4.1-4.1-.1-1-.1-1.3-.1-4s0-3 .1-4C3.9 5.3 5.3 4 8 3.9c1-.1 1.3-.1 4-.1z"/></svg></a>
+        <a href="https://www.facebook.com/p/The-Apricot-Restaurant-61569184587137/" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22h3.4z"/></svg></a>
+      </div>
+    </div>
+    <div><h3 data-i18n="foot.visit">Kde nás najdete</h3><p>Havlíčkova 1025/4<br>110 00 Praha 1 – Nové Město</p><p data-i18n="foot.station">3 minuty od Masarykova nádraží</p><p><a href="https://maps.app.goo.gl/o8y3bXh4mzp8jcmg6" rel="noopener" data-i18n="foot.map">Otevřít v mapách</a></p></div>
+    <div><h3 data-i18n="foot.hours">Otevírací doba</h3><p data-i18n="foot.daily">Po–Ne 11:00–23:00</p><p data-i18n="foot.lunch">Polední menu Po–Pá 11:00–15:00</p></div>
+    <div><h3 data-i18n="foot.contact">Kontakt</h3><p><a href="tel:+420777757884">+420 777 757 884</a></p><p><a href="mailto:the.apricot.praha@gmail.com">the.apricot.praha@gmail.com</a></p><p><a href="https://the-apricot.choiceqr.com/delivery" rel="noopener" data-i18n="nav.delivery">Rozvoz</a> · <a href="menu.html" data-i18n="nav.menu">Menu</a></p></div>
+  </div>
+  <div class="legal"><span>© <span id="year">2026</span> The Apricot · <span data-i18n="foot.rights">Všechna práva vyhrazena.</span></span><span>Havlíčkova 1025/4, Praha</span></div>
+</footer>
+<div style="position:fixed;left:12px;bottom:12px;z-index:99;background:#FFF0DB;color:#170D09;font:600 12px/1.3 Manrope,system-ui,sans-serif;padding:8px 12px;border-radius:10px;box-shadow:0 6px 20px #0008;max-width:260px">Concept redesign · portfolio project by Nar1lyass. Not the official website of The Apricot; booking is demo-only.</div>
+</body>
+</html>

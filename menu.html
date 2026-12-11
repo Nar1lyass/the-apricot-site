@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Menu — The Apricot Praha · concept</title>
+<meta name="i18n-title" content="meta.menuTitle">
+<meta name="description" content="Kompletní menu The Apricot: chačapuri, chinkali, odžachuri, šašlik z mangalu, polévky, saláty a dezerty. Ceny, gramáže a alergeny.">
+<meta name="theme-color" content="#170D09">
+<link rel="icon" href="img/site/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Manrope:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/menu.css">
+<script type="module" src="js/menu.js"></script>
+</head>
+<body class="menu-page">
+<a class="skip" href="#list" data-i18n="skip">Přeskočit na obsah</a>
+<header class="top" id="top">
+  <a class="brand" href="./" aria-label="The Apricot"><img class="lt" src="img/site/logo.svg" alt="The Apricot" width="113" height="34"><img class="dk" src="img/site/logo-terra.svg" alt="" width="113" height="34"></a>
+  <nav class="nav" aria-label="Main">
+    <a class="hide-m" href="./" data-i18n="nav.home">Domů</a>
+    <a href="menu.html" aria-current="page" data-i18n="nav.menu">Menu</a>
+    <a class="hide-m" href="https://the-apricot.choiceqr.com/delivery" rel="noopener" data-i18n="nav.delivery">Rozvoz</a>
+    <div class="lang"><button type="button" aria-haspopup="true" aria-expanded="false" data-i18n-attr="aria-label:nav.lang"><span data-lang-current>CS</span><svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button><ul hidden></ul></div>
+    <a class="book" href="./#book" data-i18n="nav.book">Rezervace</a>
+  </nav>
+</header>
+
+<main>
+  <section class="mhero">
+    <div class="mhero-art" aria-hidden="true">
+      <div class="disc d1"><img src="img/site/khachapuri.webp" alt=""></div>
+      <div class="disc d2"><img src="img/site/khinkali.webp" alt=""></div>
+      <div class="disc d3"><img src="img/site/grill-board.webp" alt=""></div>
+      <div class="apri" style="--sz:64px"></div>
+    </div>
+    <div class="mhero-copy">
+      <p class="eyebrow" data-i18n="menu.eyebrow">Jídelní lístek</p>
+      <h1 data-i18n-html="menu.title">Menu <em>The Apricot</em></h1>
+      <p class="lead" data-i18n="menu.lead">Gruzínská a kavkazská kuchyně z pece, mangalu i hrnce. Ceny v Kč včetně DPH.</p>
+    </div>
+  </section>
+
+  <div class="bar" id="bar">
+    <div class="bar-in">
+      <div class="groups" id="groups" role="tablist" data-i18n-attr="aria-label:menu.sections">
+        <button type="button" role="tab" data-g="food" aria-selected="true" data-i18n="menu.food">Kuchyně</button>
+        <button type="button" role="tab" data-g="drinks" aria-selected="false" data-i18n="menu.drinksTab">Nápoje a vína</button>
+      </div>
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <label class="sr-only" for="q" data-i18n="menu.search">Hledat</label>
+        <input id="q" type="search" autocomplete="off" data-i18n-attr="placeholder:menu.search" placeholder="Hledat jídlo nebo surovinu">
+      </div>
+      <div class="filters" id="filters" role="group" data-i18n-attr="aria-label:menu.filters"></div>
+    </div>
+    <nav class="chips" id="chips" aria-label="Categories"></nav>
+  </div>
+
+  <div class="wrap">
+    <section class="lunchweek" id="lunch" hidden aria-labelledby="h-lw">
+      <div class="lw-head"><p class="eyebrow" data-i18n="lunch.eyebrow">Polední menu</p><h2 id="h-lw" data-i18n="lunch.weekTitle">Polední menu na tento týden</h2><p data-i18n="lunch.weekLead">Po–Pá 11:00–15:00. Mění se každý den.</p></div>
+      <div class="lw-days" id="lwDays"></div>
+    </section>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div id="list" tabindex="-1"><p class="loading">…</p></div>
+    <div class="empty" id="empty" hidden><p data-i18n="menu.none">Nic jsme nenašli.</p><button class="btn ghost" type="button" id="clear" data-i18n="menu.clear">Zrušit filtry</button></div>
+
+    <aside class="legend" aria-labelledby="h-all">
+      <h2 id="h-all" data-i18n="menu.allergens">Alergeny</h2>
+      <p data-i18n="menu.allergenNote">Čísla u jídel odpovídají alergenům podle nařízení EU 1169/2011.</p>
+      <ol id="allergens"></ol>
+    </aside>
+    <div class="cta">
+      <p data-i18n="menu.drinks">Nápojový lístek a vína vám rádi přineseme ke stolu.</p>
+      <div class="row"><a class="btn" href="./#book" data-i18n="nav.book">Rezervace</a><a class="btn ghost" href="https://the-apricot.choiceqr.com/delivery" rel="noopener" data-i18n="menu.deliveryCta">Objednat rozvoz</a></div>
+    </div>
+  </div>
+</main>
+
+<dialog class="dish" id="dish" aria-labelledby="dish-name">
+  <form method="dialog"><button class="x" value="close" data-i18n-attr="aria-label:menu.close" aria-label="Zavřít">×</button></form>
+  <div id="dish-body"></div>
+</dialog>
+<button class="totop" id="totop" type="button" data-i18n-attr="aria-label:menu.top" aria-label="Nahoru" hidden>↑</button>
+
+<footer class="foot">
+  <div class="cols">
+    <div><a class="logo" href="./"><img src="img/site/logo.svg" alt="The Apricot" width="146" height="44"></a></div>
+    <div><h3 data-i18n="foot.visit">Kde nás najdete</h3><p>Havlíčkova 1025/4<br>110 00 Praha 1 – Nové Město</p><p><a href="https://maps.app.goo.gl/o8y3bXh4mzp8jcmg6" rel="noopener" data-i18n="foot.map">Otevřít v mapách</a></p></div>
+    <div><h3 data-i18n="foot.hours">Otevírací doba</h3><p data-i18n="foot.daily">Po–Ne 11:00–23:00</p><p data-i18n="foot.lunch">Polední menu Po–Pá 11:00–15:00</p></div>
+    <div><h3 data-i18n="foot.contact">Kontakt</h3><p><a href="tel:+420777757884">+420 777 757 884</a></p><p><a href="mailto:the.apricot.praha@gmail.com">the.apricot.praha@gmail.com</a></p></div>
+  </div>
+  <div class="legal"><span>© <span id="year">2026</span> The Apricot · <span data-i18n="foot.rights">Všechna práva vyhrazena.</span></span><span>Havlíčkova 1025/4, Praha</span></div>
+</footer>
+<div style="position:fixed;left:12px;bottom:12px;z-index:99;background:#FFF0DB;color:#170D09;font:600 12px/1.3 Manrope,system-ui,sans-serif;padding:8px 12px;border-radius:10px;box-shadow:0 6px 20px #0008;max-width:260px">Concept redesign · portfolio project by Nar1lyass. Not the official website of The Apricot; booking is demo-only.</div>
+</body>
+</html>
